@@ -1,4 +1,4 @@
-import streamlit as str
+import streamlit as st  # <-- 이 부분의 오타를 st로 올바르게 수정했습니다!
 
 # 웹페이지 제목 설정
 st.title("🚚 배송비 안내 프로그램")
@@ -6,8 +6,7 @@ st.markdown("정기 회원은 배송비 면제! 그 외에는 3,000원의 배송
 
 st.divider()  # 구분선
 
-# 1. 사용자 입력 (인터랙체인 컴포넌트 활용)
-# 라디오 버튼을 활용해 y/n 입력을 직관적으로 받습니다.
+# 1. 사용자 입력
 is_member = st.radio("정기 회원입니까?", ("예 (Yes)", "아니오 (No)"))
 total_price = st.number_input("주문 금액을 입력하세요 (원)", min_value=0, step=1000, value=0)
 
@@ -25,7 +24,7 @@ if st.button("결제 금액 계산하기"):
         
     final_price = total_price + shipping_fee
     
-    # 3. 결과 출력 (st.metric을 사용하면 대시보드처럼 멋지게 나옵니다)
+    # 3. 결과 출력
     col1, col2 = st.columns(2)
     with col1:
         st.metric(label="주문 금액", value=f"{total_price:,} 원")
